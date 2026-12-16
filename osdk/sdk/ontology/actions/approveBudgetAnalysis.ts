@@ -17,10 +17,16 @@ export namespace approveBudgetAnalysis {
       nullable: false;
       type: 'timestamp';
     };
-    analysisTitle: {
-      displayName: 'AnalysisTitle';
+    approved: {
+      displayName: 'Approved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,11 +59,29 @@ export namespace approveBudgetAnalysis {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    gpuCostJpy: {
+      displayName: 'GpuCostJpy';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    llmCostJpy: {
+      displayName: 'LlmCostJpy';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     totalBudgetJpy: {
       displayName: 'TotalBudgetJpy';
@@ -80,12 +104,14 @@ export namespace approveBudgetAnalysis {
   };
 
   /**
-   * Mark a budget analysis as approved by the responsible CXO.
+   * Marks a budget analysis as approved for downstream decision consumption.
    */
   export interface Params {
     readonly analysisDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly analysisTitle: ActionParam.PrimitiveType<'string'>;
+    readonly approved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +123,13 @@ export namespace approveBudgetAnalysis {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly gpuCostJpy: ActionParam.PrimitiveType<'double'>;
+
+    readonly llmCostJpy?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalBudgetJpy: ActionParam.PrimitiveType<'double'>;
 
@@ -109,7 +141,7 @@ export namespace approveBudgetAnalysis {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a budget analysis as approved by the responsible CXO.
+     * Marks a budget analysis as approved for downstream decision consumption.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveBudgetAnalysis.Params,
@@ -124,20 +156,24 @@ export namespace approveBudgetAnalysis {
 }
 
 /**
- * Mark a budget analysis as approved by the responsible CXO.
+ * Marks a budget analysis as approved for downstream decision consumption.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} analysisDate
- * @param {ActionParam.PrimitiveType<"string">} analysisTitle
+ * @param {ActionParam.PrimitiveType<"boolean">} [approved]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"double">} gpuCostJpy
+ * @param {ActionParam.PrimitiveType<"double">} [llmCostJpy]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} totalBudgetJpy
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace approveBudgetAnalysis {
 export interface approveBudgetAnalysis extends ActionDefinition<approveBudgetAnalysis.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveBudgetAnalysis';
-    description: 'Mark a budget analysis as approved by the responsible CXO.';
+    description: 'Marks a budget analysis as approved for downstream decision consumption.';
     displayName: 'Approve Budget Analysis';
     modifiedEntities: {
       BudgetAnalysis: {

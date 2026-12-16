@@ -23,6 +23,12 @@ export namespace registerCxoSeat {
       nullable: true;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,14 +65,26 @@ export namespace registerCxoSeat {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    roleTitle: {
-      displayName: 'RoleTitle';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    roleCode: {
+      displayName: 'RoleCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,12 +110,14 @@ export namespace registerCxoSeat {
   };
 
   /**
-   * Create or update a CXO role entry in the public plaintext registry.
+   * Registers a new CXO role seat in the public registry with role code, AI mode, and escalation target.
    */
   export interface Params {
     readonly aiMode: ActionParam.PrimitiveType<'string'>;
 
     readonly autonomousDecisionClass?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,9 +131,13 @@ export namespace registerCxoSeat {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly roleTitle: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roleCode: ActionParam.PrimitiveType<'string'>;
 
     readonly seatOccupied: ActionParam.PrimitiveType<'boolean'>;
 
@@ -125,7 +149,7 @@ export namespace registerCxoSeat {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a CXO role entry in the public plaintext registry.
+     * Registers a new CXO role seat in the public registry with role code, AI mode, and escalation target.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCxoSeat.Params,
@@ -140,7 +164,7 @@ export namespace registerCxoSeat {
 }
 
 /**
- * Create or update a CXO role entry in the public plaintext registry.
+ * Registers a new CXO role seat in the public registry with role code, AI mode, and escalation target.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -148,14 +172,17 @@ export namespace registerCxoSeat {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} aiMode
  * @param {ActionParam.PrimitiveType<"string">} [autonomousDecisionClass]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} [escalationTarget]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"string">} roleTitle
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} roleCode
  * @param {ActionParam.PrimitiveType<"boolean">} seatOccupied
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerCxoSeat {
 export interface registerCxoSeat extends ActionDefinition<registerCxoSeat.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCxoSeat';
-    description: 'Create or update a CXO role entry in the public plaintext registry.';
+    description: 'Registers a new CXO role seat in the public registry with role code, AI mode, and escalation target.';
     displayName: 'Register CXO Seat';
     modifiedEntities: {
       CxoRole: {

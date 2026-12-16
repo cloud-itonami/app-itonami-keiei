@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CxoDecision } from './CxoDecision.js';
 import type { HermesProfile } from './HermesProfile.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,21 +22,26 @@ export namespace CxoRole {
   export type PropertyKeys =
     | 'aiMode'
     | 'autonomousDecisionClass'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'escalationTarget'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'roleTitle'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'roleCode'
     | 'seatOccupied'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly decisions: CxoDecision.ObjectSet;
-    readonly managedProfiles: HermesProfile.ObjectSet;
+    readonly monitoringProfile: $SingleLinkAccessor<HermesProfile>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -50,6 +57,12 @@ export namespace CxoRole {
      *   display name: 'AutonomousDecisionClass'
      */
     readonly autonomousDecisionClass: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +102,27 @@ export namespace CxoRole {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleTitle'
+     *   display name: 'RegisteredAt'
      */
-    readonly roleTitle: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoleCode'
+     */
+    readonly roleCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface CxoRole extends $ObjectTypeDefinition {
     strictProps: CxoRole.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CxoRole';
-    description: 'Public plaintext record of a C-suite role seat including AI mode and escalation path.';
+    description: 'Public-facing CXO seat record holding role identity, human occupancy, AI mode, and autonomous decision class.';
     displayName: 'CXO Role';
     icon: {
       type: 'blueprint';
@@ -155,14 +180,16 @@ export interface CxoRole extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       decisions: $ObjectMetadata.Link<CxoDecision, true>;
-      managedProfiles: $ObjectMetadata.Link<HermesProfile, true>;
+      monitoringProfile: $ObjectMetadata.Link<HermesProfile, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -180,6 +207,12 @@ export interface CxoRole extends $ObjectTypeDefinition {
        *   display name: 'AutonomousDecisionClass'
        */
       autonomousDecisionClass: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +252,27 @@ export interface CxoRole extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleTitle'
+       *   display name: 'RegisteredAt'
        */
-      roleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoleCode'
+       */
+      roleCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

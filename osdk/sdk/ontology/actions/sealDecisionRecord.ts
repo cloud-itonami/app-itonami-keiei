@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace sealDecisionRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    decisionTimestamp: {
-      displayName: 'DecisionTimestamp';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -47,29 +47,35 @@ export namespace sealDecisionRecord {
       nullable: false;
       type: 'string';
     };
-    isSealed: {
-      displayName: 'IsSealed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    principal: {
-      displayName: 'Principal';
+    recordCount: {
+      displayName: 'RecordCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sealedBy: {
+      displayName: 'SealedBy';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    rationale: {
-      displayName: 'Rationale';
+    sealTimestamp: {
+      displayName: 'SealTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    subject: {
-      displayName: 'Subject';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +92,12 @@ export namespace sealDecisionRecord {
   };
 
   /**
-   * Encrypt and seal a decision record via sdk.encryptedWrite with specified recipients.
+   * Seals a decision record via encryptedWrite, binding the CxoDecision content under E2E encryption.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly decisionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +107,15 @@ export namespace sealDecisionRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSealed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly principal: ActionParam.PrimitiveType<'string'>;
+    readonly recordCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly rationale: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly subject: ActionParam.PrimitiveType<'string'>;
+    readonly sealedBy: ActionParam.PrimitiveType<'string'>;
+
+    readonly sealTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +125,7 @@ export namespace sealDecisionRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Encrypt and seal a decision record via sdk.encryptedWrite with specified recipients.
+     * Seals a decision record via encryptedWrite, binding the CxoDecision content under E2E encryption.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: sealDecisionRecord.Params,
@@ -132,32 +140,33 @@ export namespace sealDecisionRecord {
 }
 
 /**
- * Encrypt and seal a decision record via sdk.encryptedWrite with specified recipients.
+ * Seals a decision record via encryptedWrite, binding the CxoDecision content under E2E encryption.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [decisionTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSealed]
- * @param {ActionParam.PrimitiveType<"string">} principal
- * @param {ActionParam.PrimitiveType<"string">} rationale
- * @param {ActionParam.PrimitiveType<"string">} subject
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} recordCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sealedBy
+ * @param {ActionParam.PrimitiveType<"timestamp">} sealTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface sealDecisionRecord extends ActionDefinition<sealDecisionRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'sealDecisionRecord';
-    description: 'Encrypt and seal a decision record via sdk.encryptedWrite with specified recipients.';
+    description: 'Seals a decision record via encryptedWrite, binding the CxoDecision content under E2E encryption.';
     displayName: 'Seal Decision Record';
     modifiedEntities: {
-      CxoDecision: {
+      DecisionRecord: {
         created: true;
         modified: false;
       };

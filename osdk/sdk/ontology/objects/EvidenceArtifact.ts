@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HermesProfile } from './HermesProfile.js';
 import type { CxoDecision } from './CxoDecision.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,24 +17,39 @@ import type {
 
 export namespace EvidenceArtifact {
   export type PropertyKeys =
+    | 'artifactType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceType'
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'sourceScript'
+    | 'integrityHash'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourcePath'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verified';
 
   export interface Links {
-    readonly profile: $SingleLinkAccessor<HermesProfile>;
-    readonly supportingDecisions: CxoDecision.ObjectSet;
+    readonly decision: $SingleLinkAccessor<CxoDecision>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactType'
+     */
+    readonly artifactType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +71,6 @@ export namespace EvidenceArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceType'
-     */
-    readonly evidenceType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,15 +89,27 @@ export namespace EvidenceArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IntegrityHash'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly integrityHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceScript'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceScript: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePath'
+     */
+    readonly sourcePath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +122,12 @@ export namespace EvidenceArtifact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Verified'
+     */
+    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +158,7 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
     strictProps: EvidenceArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EvidenceArtifact';
-    description: 'Evidence artifact produced by the keiei_evidence.py script for audit trails.';
+    description: 'Generated evidence artifact linked to a decision, produced by the keiei_evidence pipeline.';
     displayName: 'Evidence Artifact';
     icon: {
       type: 'blueprint';
@@ -141,19 +167,30 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      profile: $ObjectMetadata.Link<HermesProfile, false>;
-      supportingDecisions: $ObjectMetadata.Link<CxoDecision, true>;
+      decision: $ObjectMetadata.Link<CxoDecision, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactType'
+       */
+      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +212,6 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceType'
-       */
-      evidenceType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,15 +230,27 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IntegrityHash'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      integrityHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceScript'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceScript: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePath'
+       */
+      sourcePath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +263,12 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Verified'
+       */
+      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.EvidenceArtifact';
     status: 'ACTIVE';
