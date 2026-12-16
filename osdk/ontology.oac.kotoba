@@ -6,103 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-keiei")
   (:iri-base "https://itonami.cloud/ns/keiei-cxo-ledger#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :keiei-cxo-ledger/CxoRole
     (:extends [:kotoba/Resource])
-    (:implements [:keiei-cxo-ledger/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :keiei-cxo-ledger/entityId)
-    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/roleTitle :keiei-cxo-ledger/seatOccupied :keiei-cxo-ledger/aiMode :keiei-cxo-ledger/autonomousDecisionClass :keiei-cxo-ledger/escalationTarget :keiei-cxo-ledger/lastUpdated])
-    (:invariant "Every CxoRole must have a unique entityId and a valid aiMode (shadow or primary)")
-    (:meaning "Public plaintext registry of C-suite seats with AI mode and escalation metadata"))
+    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/roleCode :keiei-cxo-ledger/seatOccupied :keiei-cxo-ledger/aiMode :keiei-cxo-ledger/autonomousDecisionClass :keiei-cxo-ledger/escalationTarget :keiei-cxo-ledger/registeredAt])
+    (:invariant "A seat with aiMode=primary must have seatOccupied=true and a non-null escalationTarget.")
+    (:meaning "Governs the lifecycle of CXO role seats including registration, occupancy tracking, and AI mode transitions."))
 
   (class :keiei-cxo-ledger/CxoDecision
     (:extends [:kotoba/Resource])
-    (:implements [:keiei-cxo-ledger/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :keiei-cxo-ledger/entityId)
-    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/subject :keiei-cxo-ledger/rationale :keiei-cxo-ledger/principal :keiei-cxo-ledger/decisionTimestamp :keiei-cxo-ledger/isSealed])
-    (:invariant "A CxoDecision must be sealed (isSealed=true) before any read-cap is granted")
-    (:meaning "E2E-encrypted decision ledger where only owner DID and explicit recipients can read"))
-
-  (class :keiei-cxo-ledger/BudgetAnalysis
-    (:extends [:kotoba/Resource])
-    (:implements [:keiei-cxo-ledger/DomainGovernedArtifact])
-    (:primary-key :keiei-cxo-ledger/entityId)
-    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/analysisTitle :keiei-cxo-ledger/totalBudgetJpy :keiei-cxo-ledger/analysisDate :keiei-cxo-ledger/isApproved])
-    (:invariant "totalBudgetJpy must be non-negative and analysisDate must precede approval")
-    (:meaning "Financial analysis artifact tracking budget allocations and approvals"))
-
-  (class :keiei-cxo-ledger/HermesProfile
-    (:extends [:kotoba/Resource])
-    (:implements [:keiei-cxo-ledger/DomainGovernedArtifact])
-    (:primary-key :keiei-cxo-ledger/entityId)
-    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/profileName :keiei-cxo-ledger/cronJobCount :keiei-cxo-ledger/isActive :keiei-cxo-ledger/lastSynced])
-    (:invariant "cronJobCount must be >= 0 and isActive must be explicitly set")
-    (:meaning "Configuration profile for the keiei management daemon including cron jobs"))
+    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/subject :keiei-cxo-ledger/rationale :keiei-cxo-ledger/principal :keiei-cxo-ledger/decisionTimestamp :keiei-cxo-ledger/sealed])
+    (:invariant "A CxoDecision with sealed=true must have a non-null validationDigest and a sealedBy role code.")
+    (:meaning "Enforces the asymmetric storage model where decision content is E2E sealed while role metadata remains public."))
 
   (class :keiei-cxo-ledger/EvidenceArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:keiei-cxo-ledger/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :keiei-cxo-ledger/entityId)
-    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/evidenceType :keiei-cxo-ledger/sourceScript :keiei-cxo-ledger/generatedAt :keiei-cxo-ledger/isVerified])
-    (:invariant "generatedAt must be a valid timestamp and evidenceType must be a known category")
-    (:meaning "Audit evidence produced by keiei_evidence.py for decision traceability"))
+    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/artifactType :keiei-cxo-ledger/sourcePath :keiei-cxo-ledger/generatedAt :keiei-cxo-ledger/integrityHash :keiei-cxo-ledger/verified])
+    (:invariant "An EvidenceArtifact with verified=true must have a non-null integrityHash matching its content.")
+    (:meaning "Ensures evidence artifacts are hash-verified and bound to their originating decisions."))
 
-  (relation :keiei-cxo-ledger/roleHasDecision
+  (class :keiei-cxo-ledger/HermesProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :keiei-cxo-ledger/entityId)
+    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/profileName :keiei-cxo-ledger/soulDirective :keiei-cxo-ledger/cronJobCount :keiei-cxo-ledger/syncedAt :keiei-cxo-ledger/active])
+    (:invariant "A DecisionRecord with executionMode=VALIDATE_AND_EXECUTE must have egressPermitted=true.")
+    (:meaning "Guards the transition from VALIDATE_ONLY to VALIDATE_AND_EXECUTE via the validationDigest binding."))
+
+  (class :keiei-cxo-ledger/BudgetAnalysis
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :keiei-cxo-ledger/entityId)
+    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/analysisDate :keiei-cxo-ledger/totalBudgetJpy :keiei-cxo-ledger/gpuCostJpy :keiei-cxo-ledger/llmCostJpy :keiei-cxo-ledger/approved])
+    (:invariant "An active HermesProfile must have a syncedAt timestamp within the last 24 hours.")
+    (:meaning "Maintains consistency between Hermes daemon profiles and the CXO role registry."))
+
+  (class :keiei-cxo-ledger/DecisionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :keiei-cxo-ledger/entityId)
+    (:required [:keiei-cxo-ledger/entityId :keiei-cxo-ledger/sealTimestamp :keiei-cxo-ledger/sealedBy :keiei-cxo-ledger/recordCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Sealed decision record wrapper that binds a CxoDecision to its evidence artifacts and approval chain."))
+
+  (relation :keiei-cxo-ledger/roleHoldsDecision
     (:from :keiei-cxo-ledger/CxoRole)
     (:to :keiei-cxo-ledger/CxoDecision)
     (:foreign-key :keiei-cxo-ledger/entityId))
 
-  (relation :keiei-cxo-ledger/decisionInformsBudget
+  (relation :keiei-cxo-ledger/decisionBindsEvidence
     (:from :keiei-cxo-ledger/CxoDecision)
-    (:to :keiei-cxo-ledger/BudgetAnalysis)
-    (:foreign-key :keiei-cxo-ledger/entityId))
-
-  (relation :keiei-cxo-ledger/profileProducesEvidence
-    (:from :keiei-cxo-ledger/HermesProfile)
     (:to :keiei-cxo-ledger/EvidenceArtifact)
     (:foreign-key :keiei-cxo-ledger/entityId))
 
-  (relation :keiei-cxo-ledger/roleOverseesProfile
-    (:from :keiei-cxo-ledger/CxoRole)
-    (:to :keiei-cxo-ledger/HermesProfile)
-    (:foreign-key :keiei-cxo-ledger/entityId))
-
-  (relation :keiei-cxo-ledger/evidenceSupportsDecision
-    (:from :keiei-cxo-ledger/EvidenceArtifact)
+  (relation :keiei-cxo-ledger/decisionRecordSealsDecision
+    (:from :keiei-cxo-ledger/DecisionRecord)
     (:to :keiei-cxo-ledger/CxoDecision)
     (:foreign-key :keiei-cxo-ledger/entityId))
+
+  (relation :keiei-cxo-ledger/budgetAnalysisInformsDecision
+    (:from :keiei-cxo-ledger/BudgetAnalysis)
+    (:to :keiei-cxo-ledger/CxoDecision)
+    (:foreign-key :keiei-cxo-ledger/entityId))
+
+  (relation :keiei-cxo-ledger/hermesProfileMonitorsRole
+    (:from :keiei-cxo-ledger/HermesProfile)
+    (:to :keiei-cxo-ledger/CxoRole)
+    (:foreign-key :keiei-cxo-ledger/entityId))
+
+  (cross-relation :keiei-cxo-ledger/keieiCxoLedgerToRepositoryAnchor
+    (:from :keiei-cxo-ledger/CxoRole)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :keiei-cxo-ledger/repositoryAnchorId))
+
+  (cross-relation :keiei-cxo-ledger/keieiCxoLedgerToCanonicalParent
+    (:from :keiei-cxo-ledger/CxoRole)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :keiei-cxo-ledger/canonicalTargetId))
 
   (action :keiei-cxo-ledger/register-cxo-seat
     (:target :keiei-cxo-ledger/CxoRole)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or update a CXO role entry in the public plaintext registry."))
+    (:meaning "Registers a new CXO role seat in the public registry with role code, AI mode, and escalation target."))
 
   (action :keiei-cxo-ledger/seal-decision-record
-    (:target :keiei-cxo-ledger/CxoDecision)
+    (:target :keiei-cxo-ledger/DecisionRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Encrypt and seal a decision record via sdk.encryptedWrite with specified recipients."))
-
-  (action :keiei-cxo-ledger/approve-budget-analysis
-    (:target :keiei-cxo-ledger/BudgetAnalysis)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Mark a budget analysis as approved by the responsible CXO."))
-
-  (action :keiei-cxo-ledger/sync-hermes-profile
-    (:target :keiei-cxo-ledger/HermesProfile)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Trigger a synchronization of the Hermes daemon profile configuration."))
+    (:meaning "Seals a decision record via encryptedWrite, binding the CxoDecision content under E2E encryption."))
 
   (action :keiei-cxo-ledger/generate-evidence
     (:target :keiei-cxo-ledger/EvidenceArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run the keiei_evidence.py script to produce a new evidence artifact."))
+    (:meaning "Invokes the keiei_evidence pipeline to produce a verified evidence artifact from a source document."))
+
+  (action :keiei-cxo-ledger/approve-budget-analysis
+    (:target :keiei-cxo-ledger/BudgetAnalysis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a budget analysis as approved for downstream decision consumption."))
+
+  (action :keiei-cxo-ledger/sync-hermes-profile
+    (:target :keiei-cxo-ledger/HermesProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronizes the Hermes daemon profile configuration including SOUL directives and cron job definitions."))
 
 )

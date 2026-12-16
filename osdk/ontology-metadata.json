@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-budget-analysis": {
       "apiName": "approve-budget-analysis",
-      "description": "Mark a budget analysis as approved by the responsible CXO.",
+      "description": "Marks a budget analysis as approved for downstream decision consumption.",
       "displayName": "Approve Budget Analysis",
       "operations": [
         {
@@ -20,13 +20,22 @@
           "required": true,
           "typeClasses": []
         },
-        "analysisTitle": {
+        "approved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Approved",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnalysisTitle",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,12 +127,39 @@
             }
           }
         },
-        "isApproved": {
+        "gpuCostJpy": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "GpuCostJpy",
+          "required": true,
+          "typeClasses": []
+        },
+        "llmCostJpy": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LlmCostJpy",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "generate-evidence": {
       "apiName": "generate-evidence",
-      "description": "Run the keiei_evidence.py script to produce a new evidence artifact.",
+      "description": "Invokes the keiei_evidence pipeline to produce a verified evidence artifact from a source document.",
       "displayName": "Generate Evidence",
       "operations": [
         {
@@ -169,6 +205,24 @@
         }
       ],
       "parameters": {
+        "artifactType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactType",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -193,15 +247,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EvidenceType",
           "required": true,
           "typeClasses": []
         },
@@ -276,21 +321,39 @@
             }
           }
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceScript": {
+        "integrityHash": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceScript",
+          "displayName": "IntegrityHash",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourcePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourcePath",
           "required": true,
           "typeClasses": []
         },
@@ -311,6 +374,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Verified",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.generate-evidence",
@@ -318,7 +390,7 @@
     },
     "register-cxo-seat": {
       "apiName": "register-cxo-seat",
-      "description": "Create or update a CXO role entry in the public plaintext registry.",
+      "description": "Registers a new CXO role seat in the public registry with role code, AI mode, and escalation target.",
       "displayName": "Register CXO Seat",
       "operations": [
         {
@@ -342,6 +414,15 @@
           },
           "description": "",
           "displayName": "AutonomousDecisionClass",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -443,21 +524,39 @@
             }
           }
         },
-        "lastUpdated": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastUpdated",
-          "required": false,
-          "typeClasses": []
-        },
-        "roleTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoleTitle",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roleCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoleCode",
           "required": true,
           "typeClasses": []
         },
@@ -494,15 +593,24 @@
     },
     "seal-decision-record": {
       "apiName": "seal-decision-record",
-      "description": "Encrypt and seal a decision record via sdk.encryptedWrite with specified recipients.",
+      "description": "Seals a decision record via encryptedWrite, binding the CxoDecision content under E2E encryption.",
       "displayName": "Seal Decision Record",
       "operations": [
         {
-          "objectTypeApiName": "CxoDecision",
+          "objectTypeApiName": "DecisionRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -510,15 +618,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "decisionTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DecisionTimestamp",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -601,39 +700,48 @@
             }
           }
         },
-        "isSealed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsSealed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "principal": {
+        "recordCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "Principal",
+          "displayName": "RecordCount",
           "required": true,
           "typeClasses": []
         },
-        "rationale": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Rationale",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sealTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SealTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "subject": {
+        "sealedBy": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Subject",
+          "displayName": "SealedBy",
           "required": true,
           "typeClasses": []
         },
@@ -661,7 +769,7 @@
     },
     "sync-hermes-profile": {
       "apiName": "sync-hermes-profile",
-      "description": "Trigger a synchronization of the Hermes daemon profile configuration.",
+      "description": "Synchronizes the Hermes daemon profile configuration including SOUL directives and cron job definitions.",
       "displayName": "Sync Hermes Profile",
       "operations": [
         {
@@ -670,6 +778,24 @@
         }
       ],
       "parameters": {
+        "active": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Active",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,21 +894,12 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastSynced": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastSynced",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -793,6 +910,33 @@
           "description": "",
           "displayName": "ProfileName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "soulDirective": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SoulDirective",
+          "required": true,
+          "typeClasses": []
+        },
+        "syncedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SyncedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -820,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-keiei under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BudgetAnalysis": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,11 +1075,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "decision",
-          "cardinality": "ONE",
-          "displayName": "decision",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CxoDecision.decision-informs-budget.BudgetAnalysis",
+          "apiName": "informedDecisions",
+          "cardinality": "MANY",
+          "displayName": "informedDecisions",
+          "linkTypeRid": "ri.BudgetAnalysis.budget-analysis-informs-decision.CxoDecision",
           "objectTypeApiName": "CxoDecision",
           "status": "ACTIVE"
         }
@@ -952,7 +1087,7 @@
         "aliases": [],
         "apiName": "BudgetAnalysis",
         "datasources": [],
-        "description": "Financial budget analysis artifact such as the 100k JPY analysis or GPU pricing breakdown.",
+        "description": "Financial budget analysis record covering JPY-denominated spend, GPU pricing, and LLM inference cost projections.",
         "displayName": "Budget Analysis",
         "icon": {
           "color": "#2D72D2",
@@ -974,12 +1109,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "analysisTitle": {
+          "approved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Approved",
+            "rid": "ri.BudgetAnalysis.approved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnalysisTitle",
-            "rid": "ri.BudgetAnalysis.analysisTitle",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BudgetAnalysis.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1046,12 +1193,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "gpuCostJpy": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.BudgetAnalysis.isApproved",
+            "displayName": "GpuCostJpy",
+            "rid": "ri.BudgetAnalysis.gpuCostJpy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "llmCostJpy": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LlmCostJpy",
+            "rid": "ri.BudgetAnalysis.llmCostJpy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BudgetAnalysis.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BudgetAnalysis.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1104,7 +1287,7 @@
     "CxoDecision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1117,25 +1300,34 @@
           "cardinality": "ONE",
           "displayName": "role",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CxoRole.role-has-decision.CxoDecision",
+          "linkTypeRid": "ri.CxoRole.role-holds-decision.CxoDecision",
           "objectTypeApiName": "CxoRole",
           "status": "ACTIVE"
         },
         {
-          "apiName": "budgetAnalyses",
+          "apiName": "evidenceArtifacts",
           "cardinality": "MANY",
-          "displayName": "budgetAnalyses",
-          "linkTypeRid": "ri.CxoDecision.decision-informs-budget.BudgetAnalysis",
-          "objectTypeApiName": "BudgetAnalysis",
+          "displayName": "evidenceArtifacts",
+          "linkTypeRid": "ri.CxoDecision.decision-binds-evidence.EvidenceArtifact",
+          "objectTypeApiName": "EvidenceArtifact",
           "status": "ACTIVE"
         },
         {
-          "apiName": "evidence",
+          "apiName": "sealingRecord",
           "cardinality": "ONE",
-          "displayName": "evidence",
+          "displayName": "sealingRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EvidenceArtifact.evidence-supports-decision.CxoDecision",
-          "objectTypeApiName": "EvidenceArtifact",
+          "linkTypeRid": "ri.DecisionRecord.decision-record-seals-decision.CxoDecision",
+          "objectTypeApiName": "DecisionRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceAnalysis",
+          "cardinality": "ONE",
+          "displayName": "sourceAnalysis",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BudgetAnalysis.budget-analysis-informs-decision.CxoDecision",
+          "objectTypeApiName": "BudgetAnalysis",
           "status": "ACTIVE"
         }
       ],
@@ -1143,7 +1335,7 @@
         "aliases": [],
         "apiName": "CxoDecision",
         "datasources": [],
-        "description": "E2E-encrypted decision record containing subject, rationale, and principal.",
+        "description": "Sealed decision record containing subject, rationale, and principal; content is encrypted at rest.",
         "displayName": "CXO Decision",
         "icon": {
           "color": "#2D72D2",
@@ -1153,6 +1345,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CxoDecision.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1225,12 +1429,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSealed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSealed",
-            "rid": "ri.CxoDecision.isSealed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CxoDecision.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1255,6 +1459,30 @@
             },
             "displayName": "Rationale",
             "rid": "ri.CxoDecision.rationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CxoDecision.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Sealed",
+            "rid": "ri.CxoDecision.sealed",
             "status": {
               "type": "active"
             },
@@ -1307,7 +1535,7 @@
     "CxoRole": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1319,16 +1547,35 @@
           "apiName": "decisions",
           "cardinality": "MANY",
           "displayName": "decisions",
-          "linkTypeRid": "ri.CxoRole.role-has-decision.CxoDecision",
+          "linkTypeRid": "ri.CxoRole.role-holds-decision.CxoDecision",
           "objectTypeApiName": "CxoDecision",
           "status": "ACTIVE"
         },
         {
-          "apiName": "managedProfiles",
-          "cardinality": "MANY",
-          "displayName": "managedProfiles",
-          "linkTypeRid": "ri.CxoRole.role-oversees-profile.HermesProfile",
+          "apiName": "monitoringProfile",
+          "cardinality": "ONE",
+          "displayName": "monitoringProfile",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HermesProfile.hermes-profile-monitors-role.CxoRole",
           "objectTypeApiName": "HermesProfile",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.keiei-cxo-ledger-to-repository-anchor.CxoRole",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.keiei-cxo-ledger-to-canonical-parent.CxoRole",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1336,7 +1583,7 @@
         "aliases": [],
         "apiName": "CxoRole",
         "datasources": [],
-        "description": "Public plaintext record of a C-suite role seat including AI mode and escalation path.",
+        "description": "Public-facing CXO seat record holding role identity, human occupancy, AI mode, and autonomous decision class.",
         "displayName": "CXO Role",
         "icon": {
           "color": "#2D72D2",
@@ -1364,6 +1611,18 @@
             },
             "displayName": "AutonomousDecisionClass",
             "rid": "ri.CxoRole.autonomousDecisionClass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CxoRole.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1442,24 +1701,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.CxoRole.lastUpdated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CxoRole.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roleTitle": {
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.CxoRole.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoleTitle",
-            "rid": "ri.CxoRole.roleTitle",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CxoRole.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roleCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoleCode",
+            "rid": "ri.CxoRole.roleCode",
             "status": {
               "type": "active"
             },
@@ -1509,10 +1792,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "EvidenceArtifact": {
+    "DecisionRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1521,19 +1804,208 @@
       },
       "linkTypes": [
         {
-          "apiName": "profile",
-          "cardinality": "ONE",
-          "displayName": "profile",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HermesProfile.profile-produces-evidence.EvidenceArtifact",
-          "objectTypeApiName": "HermesProfile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "supportingDecisions",
+          "apiName": "sealedDecisions",
           "cardinality": "MANY",
-          "displayName": "supportingDecisions",
-          "linkTypeRid": "ri.EvidenceArtifact.evidence-supports-decision.CxoDecision",
+          "displayName": "sealedDecisions",
+          "linkTypeRid": "ri.DecisionRecord.decision-record-seals-decision.CxoDecision",
+          "objectTypeApiName": "CxoDecision",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DecisionRecord",
+        "datasources": [],
+        "description": "Sealed decision record wrapper that binds a CxoDecision to its evidence artifacts and approval chain.",
+        "displayName": "Decision Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "entityId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DecisionRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DecisionRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DecisionRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DecisionRecord.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DecisionRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DecisionRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DecisionRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RecordCount",
+            "rid": "ri.DecisionRecord.recordCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DecisionRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SealTimestamp",
+            "rid": "ri.DecisionRecord.sealTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sealedBy": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SealedBy",
+            "rid": "ri.DecisionRecord.sealedBy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DecisionRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DecisionRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DecisionRecord",
+        "status": "ACTIVE",
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "EvidenceArtifact": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "decision",
+          "cardinality": "ONE",
+          "displayName": "decision",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CxoDecision.decision-binds-evidence.EvidenceArtifact",
           "objectTypeApiName": "CxoDecision",
           "status": "ACTIVE"
         }
@@ -1542,7 +2014,7 @@
         "aliases": [],
         "apiName": "EvidenceArtifact",
         "datasources": [],
-        "description": "Evidence artifact produced by the keiei_evidence.py script for audit trails.",
+        "description": "Generated evidence artifact linked to a decision, produced by the keiei_evidence pipeline.",
         "displayName": "Evidence Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1552,6 +2024,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "artifactType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactType",
+            "rid": "ri.EvidenceArtifact.artifactType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvidenceArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1582,18 +2078,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.EvidenceArtifact.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evidenceType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvidenceType",
-            "rid": "ri.EvidenceArtifact.evidenceType",
             "status": {
               "type": "active"
             },
@@ -1636,24 +2120,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "integrityHash": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.EvidenceArtifact.isVerified",
+            "displayName": "IntegrityHash",
+            "rid": "ri.EvidenceArtifact.integrityHash",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceScript": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceScript",
-            "rid": "ri.EvidenceArtifact.sourceScript",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvidenceArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvidenceArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourcePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourcePath",
+            "rid": "ri.EvidenceArtifact.sourcePath",
             "status": {
               "type": "active"
             },
@@ -1683,6 +2191,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Verified",
+            "rid": "ri.EvidenceArtifact.verified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.EvidenceArtifact",
@@ -1694,7 +2214,7 @@
     "HermesProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1703,19 +2223,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "evidenceArtifacts",
+          "apiName": "monitoredRoles",
           "cardinality": "MANY",
-          "displayName": "evidenceArtifacts",
-          "linkTypeRid": "ri.HermesProfile.profile-produces-evidence.EvidenceArtifact",
-          "objectTypeApiName": "EvidenceArtifact",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "overseeingRole",
-          "cardinality": "ONE",
-          "displayName": "overseeingRole",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CxoRole.role-oversees-profile.HermesProfile",
+          "displayName": "monitoredRoles",
+          "linkTypeRid": "ri.HermesProfile.hermes-profile-monitors-role.CxoRole",
           "objectTypeApiName": "CxoRole",
           "status": "ACTIVE"
         }
@@ -1724,7 +2235,7 @@
         "aliases": [],
         "apiName": "HermesProfile",
         "datasources": [],
-        "description": "Hermes daemon profile configuration for the keiei management daemon.",
+        "description": "Hermes daemon profile configuration governing scheduled jobs, SOUL directives, and cron orchestration.",
         "displayName": "Hermes Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1734,6 +2245,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "active": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Active",
+            "rid": "ri.HermesProfile.active",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HermesProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1806,24 +2341,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.HermesProfile.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastSynced": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastSynced",
-            "rid": "ri.HermesProfile.lastSynced",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HermesProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1836,6 +2359,42 @@
             },
             "displayName": "ProfileName",
             "rid": "ri.HermesProfile.profileName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HermesProfile.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "soulDirective": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SoulDirective",
+            "rid": "ri.HermesProfile.soulDirective",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SyncedAt",
+            "rid": "ri.HermesProfile.syncedAt",
             "status": {
               "type": "active"
             },
@@ -1872,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "keieiCxoLedgerGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "keieiCxoLedgerGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.keiei-cxo-ledger-to-repository-anchor.CxoRole",
+          "objectTypeApiName": "CxoRole",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "keieiCxoLedgerDomainItems",
+          "cardinality": "MANY",
+          "displayName": "keieiCxoLedgerDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.keiei-cxo-ledger-to-canonical-parent.CxoRole",
+          "objectTypeApiName": "CxoRole",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKeiei",
-    "description": "Ontology for the CXO role registry and encrypted decision ledger on AT Protocol, separating public role metadata from E2E-encrypted decision content.",
+    "description": "Governed ontology for the CXO role registry and sealed decision ledger of the keiei management daemon, separating public role metadata from encrypted decision content.",
     "displayName": "Keiei CXO Ledger",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-keiei-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

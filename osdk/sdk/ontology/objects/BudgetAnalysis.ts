@@ -18,19 +18,23 @@ import type {
 export namespace BudgetAnalysis {
   export type PropertyKeys =
     | 'analysisDate'
-    | 'analysisTitle'
+    | 'approved'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
+    | 'gpuCostJpy'
+    | 'llmCostJpy'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalBudgetJpy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly decision: $SingleLinkAccessor<CxoDecision>;
+    readonly informedDecisions: CxoDecision.ObjectSet;
   }
 
   export interface Props {
@@ -43,9 +47,15 @@ export namespace BudgetAnalysis {
     /**
      *   property status: active
      *
-     *   display name: 'AnalysisTitle'
+     *   display name: 'Approved'
      */
-    readonly analysisTitle: $PropType['string'] | undefined;
+    readonly approved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +89,27 @@ export namespace BudgetAnalysis {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'GpuCostJpy'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly gpuCostJpy: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LlmCostJpy'
+     */
+    readonly llmCostJpy: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface BudgetAnalysis extends $ObjectTypeDefinition {
     strictProps: BudgetAnalysis.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BudgetAnalysis';
-    description: 'Financial budget analysis artifact such as the 100k JPY analysis or GPU pricing breakdown.';
+    description: 'Financial budget analysis record covering JPY-denominated spend, GPU pricing, and LLM inference cost projections.';
     displayName: 'Budget Analysis';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface BudgetAnalysis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decision: $ObjectMetadata.Link<CxoDecision, false>;
+      informedDecisions: $ObjectMetadata.Link<CxoDecision, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +188,15 @@ export interface BudgetAnalysis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnalysisTitle'
+       *   display name: 'Approved'
        */
-      analysisTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      approved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +230,27 @@ export interface BudgetAnalysis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'GpuCostJpy'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      gpuCostJpy: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LlmCostJpy'
+       */
+      llmCostJpy: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

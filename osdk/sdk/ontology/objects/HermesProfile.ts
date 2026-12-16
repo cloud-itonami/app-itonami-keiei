@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EvidenceArtifact } from './EvidenceArtifact.js';
 import type { CxoRole } from './CxoRole.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,24 +17,39 @@ import type {
 
 export namespace HermesProfile {
   export type PropertyKeys =
+    | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cronJobCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastSynced'
+    | 'ontologyVerificationState'
     | 'profileName'
+    | 'repositoryAnchorId'
+    | 'soulDirective'
+    | 'syncedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evidenceArtifacts: EvidenceArtifact.ObjectSet;
-    readonly overseeingRole: $SingleLinkAccessor<CxoRole>;
+    readonly monitoredRoles: CxoRole.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Active'
+     */
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +89,33 @@ export namespace HermesProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastSynced'
-     */
-    readonly lastSynced: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProfileName'
      */
     readonly profileName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SoulDirective'
+     */
+    readonly soulDirective: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncedAt'
+     */
+    readonly syncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +158,7 @@ export interface HermesProfile extends $ObjectTypeDefinition {
     strictProps: HermesProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HermesProfile';
-    description: 'Hermes daemon profile configuration for the keiei management daemon.';
+    description: 'Hermes daemon profile configuration governing scheduled jobs, SOUL directives, and cron orchestration.';
     displayName: 'Hermes Profile';
     icon: {
       type: 'blueprint';
@@ -141,19 +167,30 @@ export interface HermesProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceArtifacts: $ObjectMetadata.Link<EvidenceArtifact, true>;
-      overseeingRole: $ObjectMetadata.Link<CxoRole, false>;
+      monitoredRoles: $ObjectMetadata.Link<CxoRole, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Active'
+       */
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +230,33 @@ export interface HermesProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastSynced'
-       */
-      lastSynced: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProfileName'
        */
       profileName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SoulDirective'
+       */
+      soulDirective: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncedAt'
+       */
+      syncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

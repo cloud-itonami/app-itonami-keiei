@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CxoRole } from './CxoRole.js';
-import type { BudgetAnalysis } from './BudgetAnalysis.js';
 import type { EvidenceArtifact } from './EvidenceArtifact.js';
+import type { DecisionRecord } from './DecisionRecord.js';
+import type { BudgetAnalysis } from './BudgetAnalysis.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +20,36 @@ import type {
 
 export namespace CxoDecision {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'decisionTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSealed'
+    | 'ontologyVerificationState'
     | 'principal'
     | 'rationale'
+    | 'repositoryAnchorId'
+    | 'sealed'
     | 'subject'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly budgetAnalyses: BudgetAnalysis.ObjectSet;
-    readonly evidence: $SingleLinkAccessor<EvidenceArtifact>;
+    readonly evidenceArtifacts: EvidenceArtifact.ObjectSet;
     readonly role: $SingleLinkAccessor<CxoRole>;
+    readonly sealingRecord: $SingleLinkAccessor<DecisionRecord>;
+    readonly sourceAnalysis: $SingleLinkAccessor<BudgetAnalysis>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +89,9 @@ export namespace CxoDecision {
     /**
      *   property status: active
      *
-     *   display name: 'IsSealed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSealed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,6 +104,18 @@ export namespace CxoDecision {
      *   display name: 'Rationale'
      */
     readonly rationale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sealed'
+     */
+    readonly sealed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +164,7 @@ export interface CxoDecision extends $ObjectTypeDefinition {
     strictProps: CxoDecision.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CxoDecision';
-    description: 'E2E-encrypted decision record containing subject, rationale, and principal.';
+    description: 'Sealed decision record containing subject, rationale, and principal; content is encrypted at rest.';
     displayName: 'CXO Decision';
     icon: {
       type: 'blueprint';
@@ -150,20 +173,27 @@ export interface CxoDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      budgetAnalyses: $ObjectMetadata.Link<BudgetAnalysis, true>;
-      evidence: $ObjectMetadata.Link<EvidenceArtifact, false>;
+      evidenceArtifacts: $ObjectMetadata.Link<EvidenceArtifact, true>;
       role: $ObjectMetadata.Link<CxoRole, false>;
+      sealingRecord: $ObjectMetadata.Link<DecisionRecord, false>;
+      sourceAnalysis: $ObjectMetadata.Link<BudgetAnalysis, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +233,9 @@ export interface CxoDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSealed'
+       *   display name: 'OntologyVerificationState'
        */
-      isSealed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +248,18 @@ export interface CxoDecision extends $ObjectTypeDefinition {
        *   display name: 'Rationale'
        */
       rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sealed'
+       */
+      sealed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

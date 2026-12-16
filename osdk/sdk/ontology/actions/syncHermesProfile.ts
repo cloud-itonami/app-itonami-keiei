@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncHermesProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    active: {
+      displayName: 'Active';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,23 +59,35 @@ export namespace syncHermesProfile {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastSynced: {
-      displayName: 'LastSynced';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     profileName: {
       displayName: 'ProfileName';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    soulDirective: {
+      displayName: 'SoulDirective';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    syncedAt: {
+      displayName: 'SyncedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,13 @@ export namespace syncHermesProfile {
   };
 
   /**
-   * Trigger a synchronization of the Hermes daemon profile configuration.
+   * Synchronizes the Hermes daemon profile configuration including SOUL directives and cron job definitions.
    */
   export interface Params {
+    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cronJobCount: ActionParam.PrimitiveType<'integer'>;
@@ -95,11 +123,15 @@ export namespace syncHermesProfile {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly lastSynced?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly profileName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly soulDirective: ActionParam.PrimitiveType<'string'>;
+
+    readonly syncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace syncHermesProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger a synchronization of the Hermes daemon profile configuration.
+     * Synchronizes the Hermes daemon profile configuration including SOUL directives and cron job definitions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncHermesProfile.Params,
@@ -124,28 +156,32 @@ export namespace syncHermesProfile {
 }
 
 /**
- * Trigger a synchronization of the Hermes daemon profile configuration.
+ * Synchronizes the Hermes daemon profile configuration including SOUL directives and cron job definitions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [active]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} cronJobCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSynced]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} profileName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} soulDirective
+ * @param {ActionParam.PrimitiveType<"timestamp">} [syncedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncHermesProfile extends ActionDefinition<syncHermesProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncHermesProfile';
-    description: 'Trigger a synchronization of the Hermes daemon profile configuration.';
+    description: 'Synchronizes the Hermes daemon profile configuration including SOUL directives and cron job definitions.';
     displayName: 'Sync Hermes Profile';
     modifiedEntities: {
       HermesProfile: {

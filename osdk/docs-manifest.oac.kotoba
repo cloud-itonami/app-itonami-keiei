@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-keiei
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.keieicxoledger.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-keiei")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5479)
+    (:md/sha256 "5e60e4f5f09b3fa2188147ccef372045d51090729f5279d3c855f7648472e09f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 4131)
+    (:md/sha256 "e3d8347d40729ab058cdd8a1c1a446d51aa4381f827e27b3d8adfe4a9fa88a00"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1916)
+    (:md/sha256 "6e70547e1ca9c6cc3c8f8096e5d6d97ffe8639152aa88e1643ccc41e1ff0bab7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/profiles/keiei/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2268)
+    (:md/sha256 "2dacb88e55299bf5ec6fb1c90b53db56adb1c5341f1137d10653c5652f820154"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "lg/README.md")
+    (:md/role :readme)
+    (:md/bytes 2548)
+    (:md/sha256 "5f9ace673027577504d49949301054f4fc05e6bf0ba1e7f51cb1a4dfe0b3956b"))
+
+)

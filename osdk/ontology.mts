@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-keiei under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objCxoRole = defineObject({
   apiName: "CxoRole",
   displayName: "CXO Role",
   pluralDisplayName: "CXO Roles",
-  description: "Public plaintext record of a C-suite role seat including AI mode and escalation path.",
+  description: "Public-facing CXO seat record holding role identity, human occupancy, AI mode, and autonomous decision class.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    roleTitle: str(),
+    roleCode: str(),
     seatOccupied: bool(),
     aiMode: str(),
     autonomousDecisionClass: str(),
     escalationTarget: str(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +156,7 @@ export const objCxoDecision = defineObject({
   apiName: "CxoDecision",
   displayName: "CXO Decision",
   pluralDisplayName: "CXO Decisions",
-  description: "E2E-encrypted decision record containing subject, rationale, and principal.",
+  description: "Sealed decision record containing subject, rationale, and principal; content is encrypted at rest.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -119,57 +166,14 @@ export const objCxoDecision = defineObject({
     rationale: str(),
     principal: str(),
     decisionTimestamp: ts(),
-    isSealed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objBudgetAnalysis = defineObject({
-  apiName: "BudgetAnalysis",
-  displayName: "Budget Analysis",
-  pluralDisplayName: "Budget Analysises",
-  description: "Financial budget analysis artifact such as the 100k JPY analysis or GPU pricing breakdown.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    analysisTitle: str(),
-    totalBudgetJpy: dbl(),
-    analysisDate: ts(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objHermesProfile = defineObject({
-  apiName: "HermesProfile",
-  displayName: "Hermes Profile",
-  pluralDisplayName: "Hermes Profiles",
-  description: "Hermes daemon profile configuration for the keiei management daemon.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    profileName: str(),
-    cronJobCount: int(),
-    isActive: bool(),
-    lastSynced: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sealed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,27 +183,110 @@ export const objEvidenceArtifact = defineObject({
   apiName: "EvidenceArtifact",
   displayName: "Evidence Artifact",
   pluralDisplayName: "Evidence Artifacts",
-  description: "Evidence artifact produced by the keiei_evidence.py script for audit trails.",
+  description: "Generated evidence artifact linked to a decision, produced by the keiei_evidence pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    evidenceType: str(),
-    sourceScript: str(),
+    artifactType: str(),
+    sourcePath: str(),
     generatedAt: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    integrityHash: str(),
+    verified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkRoleHasDecision = defineLink({
-  apiName: "roleHasDecision",
+export const objHermesProfile = defineObject({
+  apiName: "HermesProfile",
+  displayName: "Hermes Profile",
+  pluralDisplayName: "Hermes Profiles",
+  description: "Hermes daemon profile configuration governing scheduled jobs, SOUL directives, and cron orchestration.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    profileName: str(),
+    soulDirective: str(),
+    cronJobCount: int(),
+    syncedAt: ts(),
+    active: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objBudgetAnalysis = defineObject({
+  apiName: "BudgetAnalysis",
+  displayName: "Budget Analysis",
+  pluralDisplayName: "Budget Analysises",
+  description: "Financial budget analysis record covering JPY-denominated spend, GPU pricing, and LLM inference cost projections.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    analysisDate: ts(),
+    totalBudgetJpy: dbl(),
+    gpuCostJpy: dbl(),
+    llmCostJpy: dbl(),
+    approved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objDecisionRecord = defineObject({
+  apiName: "DecisionRecord",
+  displayName: "Decision Record",
+  pluralDisplayName: "Decision Records",
+  description: "Sealed decision record wrapper that binds a CxoDecision to its evidence artifacts and approval chain.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sealTimestamp: ts(),
+    sealedBy: str(),
+    recordCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkRoleHoldsDecision = defineLink({
+  apiName: "roleHoldsDecision",
   one: {
     object: objCxoRole,
     metadata: {
@@ -221,33 +308,10 @@ export const linkRoleHasDecision = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDecisionInformsBudget = defineLink({
-  apiName: "decisionInformsBudget",
+export const linkDecisionBindsEvidence = defineLink({
+  apiName: "decisionBindsEvidence",
   one: {
     object: objCxoDecision,
-    metadata: {
-      apiName: "budgetAnalyses",
-      displayName: "budgetAnalyses",
-      pluralDisplayName: "budgetAnalyses",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objBudgetAnalysis,
-    metadata: {
-      apiName: "decision",
-      displayName: "decision",
-      pluralDisplayName: "decision",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProfileProducesEvidence = defineLink({
-  apiName: "profileProducesEvidence",
-  one: {
-    object: objHermesProfile,
     metadata: {
       apiName: "evidenceArtifacts",
       displayName: "evidenceArtifacts",
@@ -258,70 +322,139 @@ export const linkProfileProducesEvidence = defineLink({
   toMany: {
     object: objEvidenceArtifact,
     metadata: {
-      apiName: "profile",
-      displayName: "profile",
-      pluralDisplayName: "profile",
+      apiName: "decision",
+      displayName: "decision",
+      pluralDisplayName: "decision",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRoleOverseesProfile = defineLink({
-  apiName: "roleOverseesProfile",
+export const linkDecisionRecordSealsDecision = defineLink({
+  apiName: "decisionRecordSealsDecision",
   one: {
-    object: objCxoRole,
+    object: objDecisionRecord,
     metadata: {
-      apiName: "managedProfiles",
-      displayName: "managedProfiles",
-      pluralDisplayName: "managedProfiles",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHermesProfile,
-    metadata: {
-      apiName: "overseeingRole",
-      displayName: "overseeingRole",
-      pluralDisplayName: "overseeingRole",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkEvidenceSupportsDecision = defineLink({
-  apiName: "evidenceSupportsDecision",
-  one: {
-    object: objEvidenceArtifact,
-    metadata: {
-      apiName: "supportingDecisions",
-      displayName: "supportingDecisions",
-      pluralDisplayName: "supportingDecisions",
+      apiName: "sealedDecisions",
+      displayName: "sealedDecisions",
+      pluralDisplayName: "sealedDecisions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCxoDecision,
     metadata: {
-      apiName: "evidence",
-      displayName: "evidence",
-      pluralDisplayName: "evidence",
+      apiName: "sealingRecord",
+      displayName: "sealingRecord",
+      pluralDisplayName: "sealingRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkBudgetAnalysisInformsDecision = defineLink({
+  apiName: "budgetAnalysisInformsDecision",
+  one: {
+    object: objBudgetAnalysis,
+    metadata: {
+      apiName: "informedDecisions",
+      displayName: "informedDecisions",
+      pluralDisplayName: "informedDecisions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCxoDecision,
+    metadata: {
+      apiName: "sourceAnalysis",
+      displayName: "sourceAnalysis",
+      pluralDisplayName: "sourceAnalysis",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkHermesProfileMonitorsRole = defineLink({
+  apiName: "hermesProfileMonitorsRole",
+  one: {
+    object: objHermesProfile,
+    metadata: {
+      apiName: "monitoredRoles",
+      displayName: "monitoredRoles",
+      pluralDisplayName: "monitoredRoles",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCxoRole,
+    metadata: {
+      apiName: "monitoringProfile",
+      displayName: "monitoringProfile",
+      pluralDisplayName: "monitoringProfile",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "keieiCxoLedgerToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "keieiCxoLedgerGovernedRecords",
+      displayName: "keieiCxoLedgerGovernedRecords",
+      pluralDisplayName: "keieiCxoLedgerGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCxoRole,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "keieiCxoLedgerToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "keieiCxoLedgerDomainItems",
+      displayName: "keieiCxoLedgerDomainItems",
+      pluralDisplayName: "keieiCxoLedgerDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCxoRole,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterCxoSeat = defineCreateObjectAction({
   objectType: objCxoRole,
   apiName: "register-cxo-seat",
   displayName: "Register CXO Seat",
-  description: "Create or update a CXO role entry in the public plaintext registry.",
+  description: "Registers a new CXO role seat in the public registry with role code, AI mode, and escalation target.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    roleTitle: reqStr(),
+    roleCode: reqStr(),
     seatOccupied: reqBool(),
     aiMode: reqStr(),
     egressPermitted: reqBool(),
@@ -333,54 +466,16 @@ export const actionRegisterCxoSeat = defineCreateObjectAction({
 });
 
 export const actionSealDecisionRecord = defineCreateObjectAction({
-  objectType: objCxoDecision,
+  objectType: objDecisionRecord,
   apiName: "seal-decision-record",
   displayName: "Seal Decision Record",
-  description: "Encrypt and seal a decision record via sdk.encryptedWrite with specified recipients.",
+  description: "Seals a decision record via encryptedWrite, binding the CxoDecision content under E2E encryption.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    subject: reqStr(),
-    rationale: reqStr(),
-    principal: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionApproveBudgetAnalysis = defineCreateObjectAction({
-  objectType: objBudgetAnalysis,
-  apiName: "approve-budget-analysis",
-  displayName: "Approve Budget Analysis",
-  description: "Mark a budget analysis as approved by the responsible CXO.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    analysisTitle: reqStr(),
-    totalBudgetJpy: reqDbl(),
-    analysisDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionSyncHermesProfile = defineCreateObjectAction({
-  objectType: objHermesProfile,
-  apiName: "sync-hermes-profile",
-  displayName: "Sync Hermes Profile",
-  description: "Trigger a synchronization of the Hermes daemon profile configuration.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    profileName: reqStr(),
-    cronJobCount: reqInt(),
-    isActive: reqBool(),
+    sealTimestamp: reqTs(),
+    sealedBy: reqStr(),
+    recordCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -393,13 +488,51 @@ export const actionGenerateEvidence = defineCreateObjectAction({
   objectType: objEvidenceArtifact,
   apiName: "generate-evidence",
   displayName: "Generate Evidence",
-  description: "Run the keiei_evidence.py script to produce a new evidence artifact.",
+  description: "Invokes the keiei_evidence pipeline to produce a verified evidence artifact from a source document.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    evidenceType: reqStr(),
-    sourceScript: reqStr(),
+    artifactType: reqStr(),
+    sourcePath: reqStr(),
     generatedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionApproveBudgetAnalysis = defineCreateObjectAction({
+  objectType: objBudgetAnalysis,
+  apiName: "approve-budget-analysis",
+  displayName: "Approve Budget Analysis",
+  description: "Marks a budget analysis as approved for downstream decision consumption.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    analysisDate: reqTs(),
+    totalBudgetJpy: reqDbl(),
+    gpuCostJpy: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionSyncHermesProfile = defineCreateObjectAction({
+  objectType: objHermesProfile,
+  apiName: "sync-hermes-profile",
+  displayName: "Sync Hermes Profile",
+  description: "Synchronizes the Hermes daemon profile configuration including SOUL directives and cron job definitions.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    profileName: reqStr(),
+    soulDirective: reqStr(),
+    cronJobCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

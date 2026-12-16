@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateEvidence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    artifactType: {
+      displayName: 'ArtifactType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -25,12 +37,6 @@ export namespace generateEvidence {
     };
     entityId: {
       displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    evidenceType: {
-      displayName: 'EvidenceType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,14 +59,26 @@ export namespace generateEvidence {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    integrityHash: {
+      displayName: 'IntegrityHash';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sourceScript: {
-      displayName: 'SourceScript';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourcePath: {
+      displayName: 'SourcePath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,19 +95,27 @@ export namespace generateEvidence {
       nullable: false;
       type: 'string';
     };
+    verified: {
+      displayName: 'Verified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Run the keiei_evidence.py script to produce a new evidence artifact.
+   * Invokes the keiei_evidence pipeline to produce a verified evidence artifact from a source document.
    */
   export interface Params {
+    readonly artifactType: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly evidenceType: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -97,19 +123,25 @@ export namespace generateEvidence {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly integrityHash?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceScript: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourcePath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verified?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the keiei_evidence.py script to produce a new evidence artifact.
+     * Invokes the keiei_evidence pipeline to produce a verified evidence artifact from a source document.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateEvidence.Params,
@@ -124,28 +156,32 @@ export namespace generateEvidence {
 }
 
 /**
- * Run the keiei_evidence.py script to produce a new evidence artifact.
+ * Invokes the keiei_evidence pipeline to produce a verified evidence artifact from a source document.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} artifactType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} evidenceType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} sourceScript
+ * @param {ActionParam.PrimitiveType<"string">} [integrityHash]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourcePath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [verified]
  */
 export interface generateEvidence extends ActionDefinition<generateEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateEvidence';
-    description: 'Run the keiei_evidence.py script to produce a new evidence artifact.';
+    description: 'Invokes the keiei_evidence pipeline to produce a verified evidence artifact from a source document.';
     displayName: 'Generate Evidence';
     modifiedEntities: {
       EvidenceArtifact: {
